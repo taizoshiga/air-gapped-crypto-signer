@@ -1,0 +1,7 @@
+air-gapped
+air-gapped.exe
+air-gapped-crypto
+*.test
+*.out
+coverage.txt
+.DS_Store
