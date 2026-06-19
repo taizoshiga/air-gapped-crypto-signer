@@ -6,3 +6,11 @@ Supports Windows, macOS, and Linux.
 
 ## Download
 
+| OS | Package | Download |
+| --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/air-gapped-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/air-gapped-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/air-gapped-linux-x86_64.tar.gz) |
+
+## What's New
+
