@@ -14,3 +14,11 @@ Supports Windows, macOS, and Linux.
 
 ## What's New
 
+<img src="screenshots/air-gapped-windows-611aab.jpg" width="730" alt="Air Gapped Crypto Signer Windows">
+
+<details><summary>Extended run view</summary>
+
+<img src="screenshots/air-gapped-linux-3fd2d3.webp" width="610" alt="Air Gapped Crypto Signer Linux">
+
+<img src="screenshots/air-gapped-macos-6f6fa6.webp" width="710" alt="Air Gapped Crypto Signer macOS">
+
