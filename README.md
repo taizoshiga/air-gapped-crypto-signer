@@ -22,3 +22,11 @@ Supports Windows, macOS, and Linux.
 
 <img src="screenshots/air-gapped-macos-6f6fa6.webp" width="710" alt="Air Gapped Crypto Signer macOS">
 
+</details>
+
+Version v1.0.0 adds the offline review screen, deterministic canonical digests, and signature verification for exported payloads.
+
+## Output
+
+![Air Gapped Crypto Signer console log](screenshots/air-gapped-view1-161c9f.png)
+
