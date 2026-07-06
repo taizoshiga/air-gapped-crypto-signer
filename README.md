@@ -30,3 +30,10 @@ Version v1.0.0 adds the offline review screen, deterministic canonical digests, 
 
 ![Air Gapped Crypto Signer console log](screenshots/air-gapped-view1-161c9f.png)
 
+The review screen lists asset, chain, total inputs, total outputs, fee, recipients, and warnings before any signature is produced. The signed payload is written as JSON for transfer by file or QR.
+
+## Changelog
+
+- v1.0.0: initial release with review, digest, signing, and verification.
+
+See [CHANGELOG.md](CHANGELOG.md) for the full history.
