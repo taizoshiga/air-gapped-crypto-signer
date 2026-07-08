@@ -6,3 +6,10 @@ import "fmt"
 // The Outpoint is the transaction identifier and output index, and Amount
 // is expressed in atomic units of the asset.
 type Input struct {
+	Outpoint string `json:"outpoint"`
+	Amount   uint64 `json:"amount"`
+	Address  string `json:"address"`
+}
+
+// Output describes a destination and the amount sent to it.
+type Output struct {
