@@ -37,3 +37,11 @@ The review screen lists asset, chain, total inputs, total outputs, fee, recipien
 - v1.0.0: initial release with review, digest, signing, and verification.
 
 See [CHANGELOG.md](CHANGELOG.md) for the full history.
+
+## Development
+
+```
+air-gapped-crypto-signer/
+  go.mod
+  cmd/air-gapped-crypto/main.go
+  pkg/airgapped/engine.go
