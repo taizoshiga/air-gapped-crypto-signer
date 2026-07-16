@@ -45,3 +45,11 @@ air-gapped-crypto-signer/
   go.mod
   cmd/air-gapped-crypto/main.go
   pkg/airgapped/engine.go
+  pkg/airgapped/types.go
+  pkg/airgapped/engine_test.go
+```
+
+Run the test suite and build locally with the standard Go toolchain:
+
+```
+go test ./...
