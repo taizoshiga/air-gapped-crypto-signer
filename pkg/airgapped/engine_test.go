@@ -14,3 +14,11 @@ func sampleRequest() Request {
 			{Outpoint: "b2:1", Amount: 50000, Address: "in-b"},
 		},
 		Outputs: []Output{
+			{Address: "dest-one", Amount: 120000},
+			{Address: "dest-two", Amount: 25000},
+		},
+		FeeRate: 12,
+		Nonce:   7,
+		Memo:    "cold storage payout",
+	}
+}
