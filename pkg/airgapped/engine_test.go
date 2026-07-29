@@ -22,3 +22,10 @@ func sampleRequest() Request {
 		Memo:    "cold storage payout",
 	}
 }
+
+func TestReviewTotalsAndWarnings(t *testing.T) {
+	engine, err := NewEngine([]byte("unit-test-signing-key-0001"))
+	if err != nil {
+		t.Fatalf("NewEngine: %v", err)
+	}
+	rv, err := engine.Review(sampleRequest())
