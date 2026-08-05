@@ -29,3 +29,11 @@ func TestReviewTotalsAndWarnings(t *testing.T) {
 		t.Fatalf("NewEngine: %v", err)
 	}
 	rv, err := engine.Review(sampleRequest())
+	if err != nil {
+		t.Fatalf("Review: %v", err)
+	}
+	if rv.TotalIn != 150000 {
+		t.Errorf("TotalIn = %d, want 150000", rv.TotalIn)
+	}
+	if rv.TotalOut != 145000 {
+		t.Errorf("TotalOut = %d, want 145000", rv.TotalOut)
