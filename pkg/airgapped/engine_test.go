@@ -37,3 +37,11 @@ func TestReviewTotalsAndWarnings(t *testing.T) {
 	}
 	if rv.TotalOut != 145000 {
 		t.Errorf("TotalOut = %d, want 145000", rv.TotalOut)
+	}
+	if rv.Fee != 5000 {
+		t.Errorf("Fee = %d, want 5000", rv.Fee)
+	}
+	if len(rv.Recipients) != 2 {
+		t.Errorf("Recipients = %d, want 2", len(rv.Recipients))
+	}
+	if len(rv.Warnings) != 1 || !strings.Contains(rv.Warnings[0], "memo") {
