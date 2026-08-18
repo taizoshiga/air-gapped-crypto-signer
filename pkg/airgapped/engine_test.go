@@ -45,3 +45,11 @@ func TestReviewTotalsAndWarnings(t *testing.T) {
 		t.Errorf("Recipients = %d, want 2", len(rv.Recipients))
 	}
 	if len(rv.Warnings) != 1 || !strings.Contains(rv.Warnings[0], "memo") {
+		t.Errorf("Warnings = %v, want memo warning", rv.Warnings)
+	}
+	if len(rv.Digest) != 64 {
+		t.Errorf("Digest length = %d, want 64", len(rv.Digest))
+	}
+}
+
+func TestSignVerifyRoundTrip(t *testing.T) {
