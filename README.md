@@ -53,3 +53,11 @@ Run the test suite and build locally with the standard Go toolchain:
 
 ```
 go test ./...
+go build ./...
+```
+
+The CLI accepts `-request`, `-key`, `-out`, `-review`, and `-json` flags for offline review and signing.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
