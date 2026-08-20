@@ -53,3 +53,11 @@ func TestReviewTotalsAndWarnings(t *testing.T) {
 }
 
 func TestSignVerifyRoundTrip(t *testing.T) {
+	engine, err := NewEngine([]byte("unit-test-signing-key-0002"))
+	if err != nil {
+		t.Fatalf("NewEngine: %v", err)
+	}
+	req := sampleRequest()
+	signed, err := engine.Sign(req)
+	if err != nil {
+		t.Fatalf("Sign: %v", err)
