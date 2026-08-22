@@ -52,3 +52,11 @@ func Canonicalize(r Request) ([]byte, error) {
 			return inputs[i].Outpoint < inputs[j].Outpoint
 		}
 		return inputs[i].Amount < inputs[j].Amount
+	})
+	outputs := make([]Output, len(r.Outputs))
+	copy(outputs, r.Outputs)
+	sort.Slice(outputs, func(i, j int) bool {
+		if outputs[i].Address != outputs[j].Address {
+			return outputs[i].Address < outputs[j].Address
+		}
+		return outputs[i].Amount < outputs[j].Amount
