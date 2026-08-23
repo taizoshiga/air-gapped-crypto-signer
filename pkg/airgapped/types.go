@@ -13,3 +13,11 @@ type Input struct {
 
 // Output describes a destination and the amount sent to it.
 type Output struct {
+	Address string `json:"address"`
+	Amount  uint64 `json:"amount"`
+}
+
+// Request is the unsigned transaction payload that is reviewed and signed
+// entirely offline. FeeRate is in atomic units per byte.
+type Request struct {
+	Asset   string   `json:"asset"`
