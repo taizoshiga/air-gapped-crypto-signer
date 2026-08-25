@@ -60,3 +60,11 @@ func Canonicalize(r Request) ([]byte, error) {
 			return outputs[i].Address < outputs[j].Address
 		}
 		return outputs[i].Amount < outputs[j].Amount
+	})
+	canon := canonicalRequest{
+		Asset:   r.Asset,
+		Chain:   r.Chain,
+		Inputs:  inputs,
+		Outputs: outputs,
+		FeeRate: r.FeeRate,
+		Nonce:   r.Nonce,
