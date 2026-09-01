@@ -21,3 +21,11 @@ type Output struct {
 // entirely offline. FeeRate is in atomic units per byte.
 type Request struct {
 	Asset   string   `json:"asset"`
+	Chain   string   `json:"chain"`
+	Inputs  []Input  `json:"inputs"`
+	Outputs []Output `json:"outputs"`
+	FeeRate uint64   `json:"fee_rate"`
+	Nonce   uint64   `json:"nonce"`
+	Memo    string   `json:"memo"`
+}
+
