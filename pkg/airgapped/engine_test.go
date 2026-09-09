@@ -61,3 +61,10 @@ func TestSignVerifyRoundTrip(t *testing.T) {
 	signed, err := engine.Sign(req)
 	if err != nil {
 		t.Fatalf("Sign: %v", err)
+	}
+	ok, err := engine.Verify(req, signed)
+	if err != nil {
+		t.Fatalf("Verify: %v", err)
+	}
+	if !ok {
+		t.Fatal("Verify returned false for a freshly signed request")
