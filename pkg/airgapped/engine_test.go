@@ -68,3 +68,11 @@ func TestSignVerifyRoundTrip(t *testing.T) {
 	}
 	if !ok {
 		t.Fatal("Verify returned false for a freshly signed request")
+	}
+
+	tampered := req
+	tampered.Outputs = []Output{{Address: "dest-one", Amount: 130000}}
+	ok, err = engine.Verify(tampered, signed)
+	if err != nil {
+		t.Fatalf("Verify tampered: %v", err)
+	}
