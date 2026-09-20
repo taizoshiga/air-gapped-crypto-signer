@@ -29,3 +29,11 @@ type Request struct {
 	Memo    string   `json:"memo"`
 }
 
+// Review is the human-readable summary presented before signing.
+type Review struct {
+	Asset      string   `json:"asset"`
+	Chain      string   `json:"chain"`
+	TotalIn    uint64   `json:"total_in"`
+	TotalOut   uint64   `json:"total_out"`
+	Fee        uint64   `json:"fee"`
+	Change     uint64   `json:"change"`
