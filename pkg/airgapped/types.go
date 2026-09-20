@@ -37,3 +37,10 @@ type Review struct {
 	TotalOut   uint64   `json:"total_out"`
 	Fee        uint64   `json:"fee"`
 	Change     uint64   `json:"change"`
+	Recipients []string `json:"recipients"`
+	Warnings   []string `json:"warnings"`
+	Digest     string   `json:"digest"`
+	Memo       string   `json:"memo"`
+}
+
+// Signed is the offline signing result, ready for transport by QR or file.
