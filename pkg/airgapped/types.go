@@ -44,3 +44,11 @@ type Review struct {
 }
 
 // Signed is the offline signing result, ready for transport by QR or file.
+type Signed struct {
+	Digest    string `json:"digest"`
+	Signature string `json:"signature"`
+	Payload   string `json:"payload"`
+	Asset     string `json:"asset"`
+}
+
+// Validate checks structural correctness of a request before any review.
