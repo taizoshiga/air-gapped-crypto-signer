@@ -68,3 +68,11 @@ func Canonicalize(r Request) ([]byte, error) {
 		Outputs: outputs,
 		FeeRate: r.FeeRate,
 		Nonce:   r.Nonce,
+		Memo:    r.Memo,
+	}
+	return json.Marshal(canon)
+}
+
+// Digest returns the hex encoded SHA-256 digest of the canonical request.
+func Digest(r Request) (string, error) {
+	canon, err := Canonicalize(r)
