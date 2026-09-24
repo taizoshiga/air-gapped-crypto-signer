@@ -76,3 +76,11 @@ func TestSignVerifyRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Verify tampered: %v", err)
 	}
+	if ok {
+		t.Fatal("Verify accepted a tampered request")
+	}
+}
+
+func TestReviewRejectsOverspend(t *testing.T) {
+	engine, err := NewEngine([]byte("unit-test-signing-key-0003"))
+	if err != nil {
