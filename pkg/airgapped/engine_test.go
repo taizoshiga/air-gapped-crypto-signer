@@ -84,3 +84,11 @@ func TestSignVerifyRoundTrip(t *testing.T) {
 func TestReviewRejectsOverspend(t *testing.T) {
 	engine, err := NewEngine([]byte("unit-test-signing-key-0003"))
 	if err != nil {
+		t.Fatalf("NewEngine: %v", err)
+	}
+	req := sampleRequest()
+	req.Outputs = []Output{{Address: "dest-one", Amount: 999999}}
+	if _, err := engine.Review(req); err == nil {
+		t.Fatal("Review accepted outputs larger than inputs")
+	}
+}
