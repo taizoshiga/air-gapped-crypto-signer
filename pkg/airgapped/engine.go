@@ -76,3 +76,10 @@ func Canonicalize(r Request) ([]byte, error) {
 // Digest returns the hex encoded SHA-256 digest of the canonical request.
 func Digest(r Request) (string, error) {
 	canon, err := Canonicalize(r)
+	if err != nil {
+		return "", err
+	}
+	sum := sha256.Sum256(canon)
+	return hex.EncodeToString(sum[:]), nil
+}
+
