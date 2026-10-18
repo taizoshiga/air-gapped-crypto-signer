@@ -52,3 +52,11 @@ type Signed struct {
 }
 
 // Validate checks structural correctness of a request before any review.
+func (r Request) Validate() error {
+	if r.Asset == "" {
+		return fmt.Errorf("asset is required")
+	}
+	if r.Chain == "" {
+		return fmt.Errorf("chain is required")
+	}
+	if len(r.Inputs) == 0 {
