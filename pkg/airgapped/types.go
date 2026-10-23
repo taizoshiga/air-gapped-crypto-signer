@@ -60,3 +60,11 @@ func (r Request) Validate() error {
 		return fmt.Errorf("chain is required")
 	}
 	if len(r.Inputs) == 0 {
+		return fmt.Errorf("at least one input is required")
+	}
+	if len(r.Outputs) == 0 {
+		return fmt.Errorf("at least one output is required")
+	}
+	for i, in := range r.Inputs {
+		if in.Outpoint == "" {
+			return fmt.Errorf("input %d is missing an outpoint", i)
