@@ -68,3 +68,10 @@ func (r Request) Validate() error {
 	for i, in := range r.Inputs {
 		if in.Outpoint == "" {
 			return fmt.Errorf("input %d is missing an outpoint", i)
+		}
+		if in.Amount == 0 {
+			return fmt.Errorf("input %d has zero amount", i)
+		}
+	}
+	for i, out := range r.Outputs {
+		if out.Address == "" {
