@@ -83,3 +83,11 @@ func Digest(r Request) (string, error) {
 	return hex.EncodeToString(sum[:]), nil
 }
 
+// Review builds the human-readable summary shown on the isolated machine.
+// It totals inputs and outputs, computes the fee, and flags risky shapes.
+func (e *Engine) Review(r Request) (Review, error) {
+	if err := r.Validate(); err != nil {
+		return Review{}, err
+	}
+	var totalIn, totalOut uint64
+	for _, in := range r.Inputs {
