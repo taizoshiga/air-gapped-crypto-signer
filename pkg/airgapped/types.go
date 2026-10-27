@@ -75,3 +75,11 @@ func (r Request) Validate() error {
 	}
 	for i, out := range r.Outputs {
 		if out.Address == "" {
+			return fmt.Errorf("output %d is missing a destination address", i)
+		}
+		if out.Amount == 0 {
+			return fmt.Errorf("output %d has zero amount", i)
+		}
+	}
+	return nil
+}
