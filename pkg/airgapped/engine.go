@@ -91,3 +91,11 @@ func (e *Engine) Review(r Request) (Review, error) {
 	}
 	var totalIn, totalOut uint64
 	for _, in := range r.Inputs {
+		totalIn += in.Amount
+	}
+	for _, out := range r.Outputs {
+		totalOut += out.Amount
+	}
+	if totalOut > totalIn {
+		return Review{}, fmt.Errorf("outputs (%d) exceed inputs (%d)", totalOut, totalIn)
+	}
