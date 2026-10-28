@@ -99,3 +99,10 @@ func (e *Engine) Review(r Request) (Review, error) {
 	if totalOut > totalIn {
 		return Review{}, fmt.Errorf("outputs (%d) exceed inputs (%d)", totalOut, totalIn)
 	}
+	fee := totalIn - totalOut
+	digest, err := Digest(r)
+	if err != nil {
+		return Review{}, err
+	}
+	recipients := make([]string, 0, len(r.Outputs))
+	seen := make(map[string]bool, len(r.Outputs))
