@@ -106,3 +106,11 @@ func (e *Engine) Review(r Request) (Review, error) {
 	}
 	recipients := make([]string, 0, len(r.Outputs))
 	seen := make(map[string]bool, len(r.Outputs))
+	for _, out := range r.Outputs {
+		recipients = append(recipients, out.Address)
+		if seen[out.Address] {
+			continue
+		}
+		seen[out.Address] = true
+	}
+	warnings := e.warnings(r, totalIn, fee)
