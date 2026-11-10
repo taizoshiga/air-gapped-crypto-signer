@@ -114,3 +114,11 @@ func (e *Engine) Review(r Request) (Review, error) {
 		seen[out.Address] = true
 	}
 	warnings := e.warnings(r, totalIn, fee)
+	return Review{
+		Asset:      r.Asset,
+		Chain:      r.Chain,
+		TotalIn:    totalIn,
+		TotalOut:   totalOut,
+		Fee:        fee,
+		Change:     fee,
+		Recipients: recipients,
