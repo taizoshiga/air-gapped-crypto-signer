@@ -122,3 +122,11 @@ func (e *Engine) Review(r Request) (Review, error) {
 		Fee:        fee,
 		Change:     fee,
 		Recipients: recipients,
+		Warnings:   warnings,
+		Digest:     digest,
+		Memo:       r.Memo,
+	}, nil
+}
+
+// warnings flags request shapes that deserve a second look on screen.
+func (e *Engine) warnings(r Request, totalIn, fee uint64) []string {
