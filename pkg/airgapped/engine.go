@@ -138,3 +138,10 @@ func (e *Engine) warnings(r Request, totalIn, fee uint64) []string {
 		out = append(out, "transaction spends more than 8 inputs")
 	}
 	if len(r.Outputs) > 8 {
+		out = append(out, "transaction creates more than 8 outputs")
+	}
+	if strings.TrimSpace(r.Memo) != "" {
+		out = append(out, "transaction carries a memo field")
+	}
+	sort.Strings(out)
+	return out
