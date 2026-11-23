@@ -153,3 +153,11 @@ func (e *Engine) Sign(r Request) (Signed, error) {
 	if e == nil || len(e.assetKey) == 0 {
 		return Signed{}, fmt.Errorf("engine is not initialized")
 	}
+	digest, err := Digest(r)
+	if err != nil {
+		return Signed{}, err
+	}
+	mac := hmac.New(sha256.New, e.assetKey)
+	mac.Write([]byte(digest))
+	sig := base64.StdEncoding.EncodeToString(mac.Sum(nil))
+	payload := fmt.Sprintf("%s|%s|%s", r.Asset, digest, sig)
