@@ -145,3 +145,11 @@ func (e *Engine) warnings(r Request, totalIn, fee uint64) []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// Sign produces a deterministic signature over the canonical digest. The
+// signature is an HMAC-SHA256 over the digest, encoded with base64.
+func (e *Engine) Sign(r Request) (Signed, error) {
+	if e == nil || len(e.assetKey) == 0 {
+		return Signed{}, fmt.Errorf("engine is not initialized")
+	}
