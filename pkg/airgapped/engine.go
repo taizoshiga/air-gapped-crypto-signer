@@ -161,3 +161,10 @@ func (e *Engine) Sign(r Request) (Signed, error) {
 	mac.Write([]byte(digest))
 	sig := base64.StdEncoding.EncodeToString(mac.Sum(nil))
 	payload := fmt.Sprintf("%s|%s|%s", r.Asset, digest, sig)
+	return Signed{
+		Digest:    digest,
+		Signature: sig,
+		Payload:   payload,
+		Asset:     r.Asset,
+	}, nil
+}
