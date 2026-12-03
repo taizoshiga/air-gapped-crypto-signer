@@ -176,3 +176,11 @@ func (e *Engine) Verify(r Request, s Signed) (bool, error) {
 		return false, fmt.Errorf("engine is not initialized")
 	}
 	digest, err := Digest(r)
+	if err != nil {
+		return false, err
+	}
+	if s.Digest != digest {
+		return false, nil
+	}
+	mac := hmac.New(sha256.New, e.assetKey)
+	mac.Write([]byte(digest))
