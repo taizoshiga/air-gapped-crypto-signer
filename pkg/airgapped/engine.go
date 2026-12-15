@@ -184,3 +184,11 @@ func (e *Engine) Verify(r Request, s Signed) (bool, error) {
 	}
 	mac := hmac.New(sha256.New, e.assetKey)
 	mac.Write([]byte(digest))
+	expected := base64.StdEncoding.EncodeToString(mac.Sum(nil))
+	return hmac.Equal([]byte(expected), []byte(s.Signature)), nil
+}
+
+// RenderReview formats a review as a fixed-width text screen suitable for a
+// terminal or a printed QR companion sheet.
+func RenderReview(rv Review) string {
+	var b strings.Builder
