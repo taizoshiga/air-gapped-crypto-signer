@@ -192,3 +192,11 @@ func (e *Engine) Verify(r Request, s Signed) (bool, error) {
 // terminal or a printed QR companion sheet.
 func RenderReview(rv Review) string {
 	var b strings.Builder
+	fmt.Fprintf(&b, "Asset:      %s\n", rv.Asset)
+	fmt.Fprintf(&b, "Chain:      %s\n", rv.Chain)
+	fmt.Fprintf(&b, "Total in:   %d\n", rv.TotalIn)
+	fmt.Fprintf(&b, "Total out:  %d\n", rv.TotalOut)
+	fmt.Fprintf(&b, "Fee:        %d\n", rv.Fee)
+	fmt.Fprintf(&b, "Digest:     %s\n", rv.Digest)
+	fmt.Fprintf(&b, "Recipients: %d\n", len(rv.Recipients))
+	for _, addr := range rv.Recipients {
