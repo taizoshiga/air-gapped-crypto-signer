@@ -207,3 +207,11 @@ func RenderReview(rv Review) string {
 	}
 	if len(rv.Warnings) == 0 {
 		b.WriteString("Warnings:   none\n")
+		return b.String()
+	}
+	b.WriteString("Warnings:\n")
+	for _, w := range rv.Warnings {
+		fmt.Fprintf(&b, "  - %s\n", w)
+	}
+	return b.String()
+}
